@@ -1,5 +1,5 @@
 # Wiki de Electric.Camps:
-![Error](tw_E10X_2022_2023-comando_albacete/logobacano.png)
+![Error](logobacano.png)
 
 Bienvenidos a la wiki del proyecto Electric.Camps.
 
