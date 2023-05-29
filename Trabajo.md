@@ -27,7 +27,7 @@
 * Se utiliza un bucle for para liberar la memoria asignada a cada línea en filas utilizando free().
 * Se libera la memoria asignada a filas utilizando free().
 * Finalmente, se devuelve 0 para indicar que el programa se ejecutó correctamente y se finaliza la función main().
-```
+```C
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
