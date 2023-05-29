@@ -1,4 +1,3 @@
-# Electric.Camps:
 [![logobacano.png](https://i.postimg.cc/yNsBfT9v/logobacano.png)](https://postimg.cc/75sph0K2)
 *Logo del proyecto inspirado en el albúm de Metallica 'Ride the Lightning'.
 
