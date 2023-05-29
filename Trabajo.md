@@ -153,7 +153,7 @@ typedef struct
 ```
 Este bloque define una estructura llamada Datos que contiene dos matrices: fecha, que es una matriz de estructuras fechas de tamaño 12, y datos, que es una matriz de estructuras Energias de tamaño 18. La estructura Datos parece combinar información de fechas y energías, con 12 elementos para fechas y 18 elementos para datos de energías.
 
-## Cabeceros de funciones:
+## Cabeceros de funciones
 
 ```C
 void compilar_fechas(char fila[], Datos informacion[]);
@@ -203,4 +203,36 @@ darlachapa: No toma argumentos y no tiene un tipo de retorno especificado. Sirve
 void archivoBacano(Datos informacion[], int num_anios);
 ```
 archivoBacano: Toma un arreglo de estructuras Datos (informacion) y un número entero (num_anios) como argumentos. Creación de un archivo personalizado con los datos que selecciones el usuario.
+
+##Funciones 
+
+```C
+void compilar_fechas(char fila[], Datos informacion[]){
+    // Esta función se encarga de compilar las fechas en la estructura Datos
+    int i = 0, j = 0, k = 0, mes = 0, anio = 0;
+    char titulo[50], separador[] = ",/", *cad_aux;
+    cad_aux = strtok(fila, separador); //se utiliza la función strtok para dividir la cadena fila en tokens utilizando los caracteres de separación.
+    strcpy(titulo, cad_aux); //Copiamos el primer token con strcpy a la cadena titulo
+    while (cad_aux != NULL){
+        if (cad_aux != NULL){
+            cad_aux = strtok(NULL, separador);
+            mes = atoi(cad_aux); // se convierte el token a entero utilizando la función atoi y se asigna a la variable mes
+            informacion[k].fecha[j].mes = mes;
+            cad_aux = strtok(NULL, separador);
+            anio = atoi(cad_aux);
+            informacion[k].fecha[j].anio = anio; //El siguiente token (correspondiente al año) y se convierte a entero, asignándolo a la variable anio
+            j++;
+            if ((j == 12)){
+                k++;
+                j = 0;
+            }
+            if (k != 0 && informacion[k-1].fecha[j].anio != atoi(cad_aux) && informacion[k-1].fecha[11].mes == 0){
+                k++;   //comprobación para ver si k no es igual a 0 y si el año de la fecha anterior
+                j = 0;   //y si el mes de la última fecha del bloque anterior es 0 se incrementa k y se reinicia j a 0.
+            }
+        }
+    }
+}
+```
+La función compilar_fechas toma una cadena fila y una matriz de estructuras Datos como parámetros. Divide la cadena en tokens utilizando los caracteres de separación "," y "/". Luego, copia el primer token a la cadena titulo. A medida que avanza por los tokens restantes, convierte los tokens a enteros utilizando la función atoi y los asigna a la estructura Datos en los campos correspondientes (mes y anio). También maneja el incremento de los índices j y k para seguir el formato de almacenamiento de fechas y datos.
 
