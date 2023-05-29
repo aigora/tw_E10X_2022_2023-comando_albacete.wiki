@@ -8,10 +8,10 @@
 ## Funcionamiento, lectura del archivo y carga de datos.
 ###  Declaración de variables y apertura del archivo.
 
-1. Se declara la función principal main().
-2. Se establece la configuración regional utilizando setlocale(LC_CTYPE, "").
-3. Se declaran e inicializan diversas variables que se utilizarán en el programa, como contadores, punteros y arreglos.
-4. Se abre el archivo "generacion.txt" en modo lectura ("r") utilizando la función fopen(). Si el archivo no se puede abrir, se muestra un mensaje de error y se finaliza el programa. En caso contrario, se muestra un mensaje de éxito en la apertura y se espera a que el usuario presione una tecla antes de continuar.
+* Se declara la función principal main().
+* Se establece la configuración regional utilizando setlocale(LC_CTYPE, "").
+* Se declaran e inicializan diversas variables que se utilizarán en el programa, como contadores, punteros y arreglos.
+* Se abre el archivo "generacion.txt" en modo lectura ("r") utilizando la función fopen(). Si el archivo no se puede abrir, se muestra un mensaje de error y se finaliza el programa. En caso contrario, se muestra un mensaje de éxito en la apertura y se espera a que el usuario presione una tecla antes de continuar.
 
 ### Compilación de datos.
 
