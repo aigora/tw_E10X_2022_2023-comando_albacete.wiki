@@ -263,15 +263,46 @@ void compilar(char fila[], Datos informacion[], int num_anios, int num_fuentes, 
 }
 ```
 La función compilar se encarga de procesar una cadena de texto y guardar los valores numéricos en la estructura informacion.
-El código utiliza la función strtok para separar la cadena de entrada en tokens utilizando el separador ",".
 
-El puntero cad_aux se utiliza para almacenar cada token extraído de la cadena.
+El código utiliza la función strtok para separar la cadena de entrada en tokens utilizando el separador ",",el puntero cad_aux se utiliza para almacenar cada token extraído de la cadena, el primer token se obtiene utilizando strtok(fila, separador). Si este primer token no es NULL, se procede a recorrer los tokens restantes en un bucle while. Dentro del bucle, se obtiene el siguiente token utilizando strtok(NULL, separador). Si el token actual no es NULL, se convierte de cadena a flotante utilizando atof(cad_aux). El valor resultante se almacena en la estructura informacion en la posición correspondiente (informacion[k].datos[num_fuentes].cantidad[i]). Luego, se incrementa el contador i para seguir procesando los meses dentro del mismo año. Si i alcanza el número de meses en el año actual (meses[k]), se reinicia i a 0 y se pasa al siguiente año (k).
+Esta función sirve para extraer y almacenar los datos numéricos de la cadena de texto en la estructura de datos para su posterior procesamiento.
 
-El primer token se obtiene utilizando strtok(fila, separador). Si este primer token no es NULL, se procede a recorrer los tokens restantes en un bucle while.
+```C
+void titulos(char fila[], Datos informacion[], int num_anio, int num_fuente){
+    char *cad_aux, separador[] = ",";
+    int i = 0;
+    //separar la cadena en tokens usando como separador ","
+    cad_aux = strtok(fila, separador);
+    //copiar el primer token a la estructura información
+    strcpy(informacion[num_anio].datos[num_fuente].energia, cad_aux);
+}
+```
+Esta función se utiliza para extraer y guardar el título de una cadena de texto en la estructura de datos correspondiente, sirve para identificar la información relacionada con una fuente de energía específica.
+La función utiliza strtok para separar la cadena fila en tokens utilizando como separador ",". El puntero cad_aux se utiliza para almacenar el primer token obtenido. A continuación, se copia el contenido de cad_aux en el campo energia de la estructura informacion[num_anio].datos[num_fuente] utilizando la función strcpy.
 
-Dentro del bucle, se obtiene el siguiente token utilizando strtok(NULL, separador). Si el token actual no es NULL, se convierte de cadena a flotante utilizando atof(cad_aux). El valor resultante se almacena en la estructura informacion en la posición correspondiente (informacion[k].datos[num_fuentes].cantidad[i]).
+```C
+void print_energy_type(Datos informacion[], int num_anios) {
+    setlocale(LC_CTYPE, "");
+    int seleccionenergia, i ,j;
+    printf("Introduzca el índice de energia (0-17): ");
+    scanf("%d", &seleccionenergia);
+    getchar(); // Consumir el carácter de la nueva línea
 
-Luego, se incrementa el contador i para seguir procesando los meses dentro del mismo año. Si i alcanza el número de meses en el año actual (meses[k]), se reinicia i a 0 y se pasa al siguiente año (k).
-
-Esta función es útil para extraer y almacenar los datos numéricos de la cadena de texto en la estructura de datos para su posterior procesamiento.
+    //Comprueba que el indice esta en el rango valido de energia.
+    if (seleccionenergia >= 0 && seleccionenergia < 19) {
+        printf("%s:\n", informacion[0].datos[seleccionenergia].energia);
+        //recorre los años y meses para imprimir los datos correspondientes a la energia seleccionada.
+        for (j = 0; j < num_anios; j++) {
+            for ( i = 0; i < 12; i++) {
+                // Comprobar si el mes es diferente de cero (indicando que hay datos disponibles)
+                if (informacion[j].fecha[i].mes != 0) {
+                    printf("%d/%d: %.15f\n", informacion[j].fecha[i].mes, informacion[j].fecha[i].anio, informacion[j].datos[seleccionenergia].cantidad[i]);
+                }
+            }
+        }
+    } else {
+        printf("Seleccione una opcion valida.\n");
+    }
+}
+```
 
