@@ -262,9 +262,7 @@ void compilar(char fila[], Datos informacion[], int num_anios, int num_fuentes, 
     }
 }
 ```
-La función compilar se encarga de procesar una cadena de texto y guardar los valores numéricos en la estructura informacion.
-
-El código utiliza la función strtok para separar la cadena de entrada en tokens utilizando el separador ",",el puntero cad_aux se utiliza para almacenar cada token extraído de la cadena, el primer token se obtiene utilizando strtok(fila, separador). Si este primer token no es NULL, se procede a recorrer los tokens restantes en un bucle while. Dentro del bucle, se obtiene el siguiente token utilizando strtok(NULL, separador). Si el token actual no es NULL, se convierte de cadena a flotante utilizando atof(cad_aux). El valor resultante se almacena en la estructura informacion en la posición correspondiente (informacion[k].datos[num_fuentes].cantidad[i]). Luego, se incrementa el contador i para seguir procesando los meses dentro del mismo año. Si i alcanza el número de meses en el año actual (meses[k]), se reinicia i a 0 y se pasa al siguiente año (k).
+La función compilar se encarga de procesar una cadena de texto y guardar los valores numéricos en la estructura informacion. Utiliza la función strtok para separar la cadena de entrada en tokens utilizando el separador ",",el puntero cad_aux se utiliza para almacenar cada token extraído de la cadena, el primer token se obtiene utilizando strtok(fila, separador). Si este primer token no es NULL, se procede a recorrer los tokens restantes en un bucle while. Dentro del bucle, se obtiene el siguiente token utilizando strtok(NULL, separador). Si el token actual no es NULL, se convierte de cadena a flotante utilizando atof(cad_aux). El valor resultante se almacena en la estructura informacion en la posición correspondiente (informacion[k].datos[num_fuentes].cantidad[i]). Luego, se incrementa el contador i para seguir procesando los meses dentro del mismo año. Si i alcanza el número de meses en el año actual (meses[k]), se reinicia i a 0 y se pasa al siguiente año (k).
 Esta función sirve para extraer y almacenar los datos numéricos de la cadena de texto en la estructura de datos para su posterior procesamiento.
 
 ```C
@@ -329,7 +327,120 @@ void imprimirTodo(Datos *valor_energia, int num_anio, int *num_mes_por_anio) {
 }
 ```
 Esta función permite imprimir todos los datos almacenados en la estructura valor_energia, mostrando los valores correspondientes a cada tipo de energía, mes y año, de forma organizada y separando cada tipo de energía con una pausa y una limpieza de pantalla. Utiliza bucles for anidados para iterar a través de los 18 tipos de energía (k), los años (i) y los meses (j). Imprime el nombre del tipo de energía utilizando printf. Luego, imprime todos los datos correspondientes a cada tipo de energía, año y mes, utilizando printf para mostrar el mes, el año y la cantidad de energía almacenada. Después de imprimir los datos para un tipo de energía, la función hace una pausa con system("pause") y luego limpia la pantalla con system("cls"), lo cual puede depender del sistema operativo utilizado.
+```C
+void mostrarMenu(Datos *valor_energia, int num_anio, int *num_mes_por_anio, Datos informacion[], int num_anios) {
+    int selecciona, tam=10;
+    char selecciona2;
+    setlocale(LC_CTYPE, "");
+    printf("Bienvenido a Electric.Camps de Camps.code\n");
+    printf("Álvaro Campos Coria\n Alumno del E-105");
+    printf("\n");
+    system("pause");
+    system("cls");
+    printf("Se recomienda al usuario hacer uso de la consulta de índices de energia\n");
+    system("pause");
+    system("cls");
+    printf("Perdone si algunos carácteres del idioma español no aparecen en pantalla de la manera adecuada\n");
+    system("pause");
+    system("cls");
+    printf("Todas las cantidades de energía generada están en GWh\n");
+    system("pause");
+    system("cls");
+    do {
 
+        printf("1. Consultar indices de energias\n");
+        printf("2. Imprimir todos los valores\n");
+        printf("3. Imprimir un valor en concreto de energía\n");
+        printf("4. Calcular media\n");
+        printf("5. Maximo y minimo de energias\n");
+        printf("6. Miscelanea de datos\n");
+        printf("7. Creación de archivo con datos personalizados\n");
+        printf("8. Salir\n");
+        printf("Ingrese su opción: ");
+        scanf("%d", &selecciona);
+
+        switch (selecciona) {
+            case 2:
+                imprimirTodo(valor_energia, num_anio, num_mes_por_anio);
+                system("pause");
+                system("cls");
+                break;
+            case 3:
+                print_energy_type(informacion, num_anios);
+                system("pause");
+                system("cls");
+                break;
+            case 1:
+                imprimirIndices(informacion);
+                system("pause");
+                system("cls");
+                break;
+            case 4:
+                calcularMedia(informacion,num_anio);
+                system("pause");
+                system("cls");
+                break;
+            case 5:
+                calcularMinimoMaximo(informacion, num_anios);
+                system("pause");
+                system("cls");
+                break;
+            case 6:
+                miscelanea(informacion, num_anios);
+                system("pause");
+                system("cls");
+                darlachapa();
+                break;
+            case 7:
+                archivoBacano(informacion,num_anios);
+                system("pause");
+                system("cls");
+                break;
+            case 8:
+                printf("Saliendo del programa...\n");
+                break;
+            default:
+                printf("Opción inválida. Por favor, ingrese una opción válida.\n");
+                system("pause");
+                system("cls");
+                break;
+        }
+    } while (selecciona != 8);
+}
+
+
+void imprimirIndices(Datos informacion) {
+    int i;
+    setlocale(LC_CTYPE, "");
+    //Recorre la estructura información
+    for (i = 0; i < 18; i++) {
+        //Imprime los indices de todas las energias
+        printf("%d. %s\n", i , informacion.datos[i].energia);
+    }
+}
+```
+La función mostrarMenu presenta un menú al usuario donde se muestran varias opciones. Después de mostrar un mensaje de bienvenida y alguna información adicional, se inicia un bucle do-while que solicita al usuario que ingrese una opción. Dependiendo de la opción seleccionada, se ejecuta un bloque de código específico.
+
+* Si se selecciona la opción 2, se llama a la función imprimirTodo para imprimir todos los valores de energía almacenados.
+* Si se selecciona la opción 3, se llama a la función print_energy_type para imprimir un valor específico de energía.
+* Si se selecciona la opción 1, se llama a la función imprimirIndices para imprimir los índices de todas las energías disponibles.
+* Si se selecciona la opción 4, se llama a la función calcularMedia para calcular la media de los datos de energía.
+* Si se selecciona la opción 5, se llama a la función calcularMinimoMaximo para calcular el valor máximo y mínimo de energía.
+* Si se selecciona la opción 6, se llama a la función miscelanea para realizar operaciones misceláneas con los datos de energía.
+* Si se selecciona la opción 7, se llama a la función archivoBacano para crear un archivo con datos personalizados.
+* Si se selecciona la opción 8, se muestra un mensaje de salida y se finaliza el programa.
+* Si se ingresa una opción inválida, se muestra un mensaje de error.
+```C
+void imprimirIndices(Datos informacion) {
+    int i;
+    setlocale(LC_CTYPE, "");
+    //Recorre la estructura información
+    for (i = 0; i < 18; i++) {
+        //Imprime los indices de todas las energias
+        printf("%d. %s\n", i , informacion.datos[i].energia);
+    }
+}
+```
 
 
 
