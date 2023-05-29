@@ -1,5 +1,5 @@
-# Wiki de Electric.Camps:
-![Error](logobacano.png)
+# Electric.Camps:
+[![logobacano.png](https://i.postimg.cc/yNsBfT9v/logobacano.png)](https://postimg.cc/75sph0K2)
 
 Bienvenidos a la wiki del proyecto Electric.Camps.
 
