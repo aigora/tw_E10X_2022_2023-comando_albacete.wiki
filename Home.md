@@ -1,8 +1,8 @@
 # Electric.Camps:
 [![logobacano.png](https://i.postimg.cc/yNsBfT9v/logobacano.png)](https://postimg.cc/75sph0K2)
-*Logo del proyecto, inspirado en el albúm de Metallica 'Ride the Lightning'.
+*Logo del proyecto inspirado en el albúm de Metallica 'Ride the Lightning'.
 
-# Bienvenidos a la wiki del proyecto Electric.Camps.
+# Mensaje de bienvenida.
 
 Electric.Camps es un proyecto de generación y análisis de datos energéticos desarrollado por Álvaro Campos Coria y Daniel Cerviño Soto,estudiantes del E-105. Este proyecto tiene como objetivo principal recopilar y analizar información detallada sobre la producción de energía eléctrica en diversas fuentes y períodos de tiempo.
 
