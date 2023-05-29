@@ -638,7 +638,25 @@ void archivoBacano(Datos *informacion, int num_anios) {
     }
 }
 ```
+La función archivoBacano realiza varias operaciones relacionadas con los datos de energía contenidos en la estructura informacion y los guarda en un archivo de texto. 
+En resumen, la función realiza lo siguiente:
 
+* Solicita al usuario un índice que representa el tipo de energía dentro del rango de 0 a 16.
+* Verifica si el índice es válido. Si no lo es, imprime un mensaje de error y retorna.
+* Pregunta al usuario si desea calcular la media de esa energía y almacena su respuesta en la variable calcularMedia.
+* Pregunta al usuario si desea calcular el mínimo y máximo de esa energía y almacena su respuesta en la variable calcularMinimoMaximo.
+* Pregunta al usuario si desea borrar los datos antiguos del archivo y almacena su respuesta en la variable opcion.
+* Abre el archivo "EsMiEnergia.txt" en modo de escritura o anexado según la respuesta del usuario. Si no se puede abrir el archivo, imprime un mensaje de error y retorna.
+* Dentro de un bucle que recorre los años, realiza los siguientes cálculos:
+* Imprime el año actual en el archivo.
+* Inicializa variables para el cálculo del mínimo y máximo, y la suma de energía.
+* Dentro de un bucle que recorre los meses, realiza los siguientes cálculos:
+* Acumula la suma de los valores de energía en sum.
+* Actualiza el mínimo y máximo y sus respectivos meses si corresponde.
+* Imprime el tipo de energía en el archivo.
+* Si calcularMedia es verdadero, calcula la media dividiendo la suma por 12 y la imprime en el archivo.
+* Si calcularMinimoMaximo es verdadero, imprime el valor mínimo y máximo junto con sus meses correspondientes en el archivo.
+* Cierra el archivo una vez que se han realizado todos los cálculos y escrituras.
 
 
 
