@@ -11,4 +11,5 @@ El código del proyecto Electric.Camps se encuentra dentro de la carpeta del rep
 
 Además se presenta aqui el diagrama del flujo del proyecto, para que el usuario que este leyendo esta wiki tenga más claro el  funcionamiento del programa. El cual será explicado al detalle en esta wiki. 
 
+# Diagrama de flujo
 [![Diagrama-top-pero-en-PNG.png](https://i.postimg.cc/NjMqNh8M/Diagrama-top-pero-en-PNG.png)](https://postimg.cc/vcpNBNNF) 
