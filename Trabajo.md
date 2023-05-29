@@ -277,8 +277,7 @@ void titulos(char fila[], Datos informacion[], int num_anio, int num_fuente){
     strcpy(informacion[num_anio].datos[num_fuente].energia, cad_aux);
 }
 ```
-Esta función se utiliza para extraer y guardar el título de una cadena de texto en la estructura de datos correspondiente, sirve para identificar la información relacionada con una fuente de energía específica.
-La función utiliza strtok para separar la cadena fila en tokens utilizando como separador ",". El puntero cad_aux se utiliza para almacenar el primer token obtenido. A continuación, se copia el contenido de cad_aux en el campo energia de la estructura informacion[num_anio].datos[num_fuente] utilizando la función strcpy.
+Esta función se utiliza para extraer y guardar el título de una cadena de texto en la estructura de datos correspondiente, sirve para identificar la información relacionada con una fuente de energía específica. Utiliza strtok para separar la cadena fila en tokens utilizando como separador ",". El puntero cad_aux se utiliza para almacenar el primer token obtenido. A continuación, se copia el contenido de cad_aux en el campo energia de la estructura informacion[num_anio].datos[num_fuente] utilizando la función strcpy.
 
 ```C
 void print_energy_type(Datos informacion[], int num_anios) {
@@ -305,4 +304,36 @@ void print_energy_type(Datos informacion[], int num_anios) {
     }
 }
 ```
+Esta función permite imprimir los datos de un tipo de energía específico almacenados en la estructura informacion, mostrando los valores correspondientes a cada mes y año. Solicita al usuario que ingrese un índice de energía dentro del rango válido (0-17). Luego, utiliza un bucle for anidado para recorrer todos los años (num_anios) y meses (12) en la estructura informacion. Si el mes es diferente de cero, lo cual indica que hay datos disponibles para ese mes, se imprime la información correspondiente al tipo de energía seleccionado. Finalmente, si el índice de energía ingresado no está dentro del rango válido, se imprime un mensaje indicando que se debe seleccionar una opción válida.
+
+```C
+void imprimirTodo(Datos *valor_energia, int num_anio, int *num_mes_por_anio) {
+    int i, j, k;
+    setlocale(LC_CTYPE, "");
+    //Itera sobre los 18 tipos de energia que hay
+    for (k = 0; k < 18; k++) {
+        printf("%s:\n", valor_energia[0].datos[k].energia);
+        //Recorre cada año
+        for (i = 0; i < num_anio; i++) {
+        //Recorre todos los meses del año en el que estamos
+            for (j = 0; j < num_mes_por_anio[i]; j++) {
+            //Imprime toda la información
+                printf("%i/%i: %.15f\n", valor_energia[i].fecha[j].mes, valor_energia[i].fecha[j].anio, valor_energia[i].datos[k].cantidad[j]);
+            }
+        }
+
+        printf("\n");
+        system("pause");
+        system("cls");
+    }
+}
+```
+Esta función permite imprimir todos los datos almacenados en la estructura valor_energia, mostrando los valores correspondientes a cada tipo de energía, mes y año, de forma organizada y separando cada tipo de energía con una pausa y una limpieza de pantalla. Utiliza bucles for anidados para iterar a través de los 18 tipos de energía (k), los años (i) y los meses (j). Imprime el nombre del tipo de energía utilizando printf. Luego, imprime todos los datos correspondientes a cada tipo de energía, año y mes, utilizando printf para mostrar el mes, el año y la cantidad de energía almacenada. Después de imprimir los datos para un tipo de energía, la función hace una pausa con system("pause") y luego limpia la pantalla con system("cls"), lo cual puede depender del sistema operativo utilizado.
+
+
+
+
+
+
+
 
