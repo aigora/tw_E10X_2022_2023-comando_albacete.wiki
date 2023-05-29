@@ -204,7 +204,7 @@ void archivoBacano(Datos informacion[], int num_anios);
 ```
 archivoBacano: Toma un arreglo de estructuras Datos (informacion) y un número entero (num_anios) como argumentos. Creación de un archivo personalizado con los datos que selecciones el usuario.
 
-##Funciones 
+## Funciones 
 
 ```C
 void compilar_fechas(char fila[], Datos informacion[]){
