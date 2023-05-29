@@ -421,9 +421,9 @@ void imprimirIndices(Datos informacion) {
 ```
 La función mostrarMenu presenta un menú al usuario donde se muestran varias opciones. Después de mostrar un mensaje de bienvenida y alguna información adicional, se inicia un bucle do-while que solicita al usuario que ingrese una opción. Dependiendo de la opción seleccionada, se ejecuta un bloque de código específico.
 
+* Si se selecciona la opción 1, se llama a la función imprimirIndices para imprimir los índices de todas las energías disponibles.
 * Si se selecciona la opción 2, se llama a la función imprimirTodo para imprimir todos los valores de energía almacenados.
 * Si se selecciona la opción 3, se llama a la función print_energy_type para imprimir un valor específico de energía.
-* Si se selecciona la opción 1, se llama a la función imprimirIndices para imprimir los índices de todas las energías disponibles.
 * Si se selecciona la opción 4, se llama a la función calcularMedia para calcular la media de los datos de energía.
 * Si se selecciona la opción 5, se llama a la función calcularMinimoMaximo para calcular el valor máximo y mínimo de energía.
 * Si se selecciona la opción 6, se llama a la función miscelanea para realizar operaciones misceláneas con los datos de energía.
@@ -441,9 +441,203 @@ void imprimirIndices(Datos informacion) {
     }
 }
 ```
+La función imprimirIndices muestra los índices y nombres de todas las energías almacenadas en la estructura informacion. Comienza declarando una variable i para utilizarla como contador en el bucle for. Luego, se establece la configuración local utilizando setlocale(LC_CTYPE, "") para admitir caracteres especiales en la salida. A continuación, el bucle for itera desde 0 hasta 17 (18 energías en total) para recorrer todas las posiciones de la estructura informacion. En cada iteración, se muestra el índice de la energía y su nombre correspondiente utilizando printf.
 
+```C
+void calcularMedia(Datos *informacion, int num_anios) {
+    int indice, i, k;
+    setlocale(LC_CTYPE, "");
+    printf("Ingrese el índice de la energía (0-16): ");
+    scanf("%d", &indice);
+    //Verifica que el indice esta dentro del rango válido.
+    if (indice < 0 || indice > 16) {
+        printf("Índice inválido.\n");
+        return;
+    }
+    //Recorremos todos los años
+    for (i = 0; i < num_anios-1; i++) {
+        printf("Año: %d\n", informacion[i].fecha[0].anio);
+        double sum = 0;
+        //Calculamos la suma de los valores de energía de para el tipo de energía y año actual
+        for (k = 0; k < 12; k++) {
+            sum += informacion[i].datos[indice].cantidad[k];
+        }
+        //Cálculo final de la media de ese año
+        double media = sum / 12;
+        printf("%s: %.5f\n", informacion[i].datos[indice].energia, media);
+    }
+}
+```
+La función calcularMedia calcula y muestra la media de los valores de energía para un tipo de energía específico a lo largo de los años, utilizando la estructura de datos informacion. Comienza declarando las variables indice, i y k. Luego, se establece la configuración local utilizando setlocale(LC_CTYPE, "") para admitir caracteres especiales en la salida. A continuación, se solicita al usuario que ingrese el índice del tipo de energía para el cual se calculará la media. Se verifica que el índice esté dentro del rango válido (0 a 16) y, en caso contrario, se muestra un mensaje de "Índice inválido" y se retorna de la función. A continuación, se itera a través de todos los años utilizando el bucle for con la variable i. En cada iteración, se muestra el año actual mediante printf. Se declara una variable sum y se inicializa en 0 para almacenar la suma de los valores de energía correspondientes al tipo de energía y al año actual. Luego, se itera a través de los 12 meses del año utilizando el bucle for con la variable k, y se suma cada valor de energía al acumulador sum. Después de calcular la suma total de los valores de energía para el tipo de energía y el año actual, se calcula la media dividiendo la suma por 12. Finalmente, se muestra el nombre del tipo de energía y la media calculada mediante printf
 
+```C
+void calcularMinimoMaximo(Datos *informacion, int num_anios) {
+    int indice;
+    setlocale(LC_CTYPE, "");
+    //Solicita al usuario el índice de energía
+    printf("Ingrese el índice de la energía (0-16): ");
+    scanf("%d", &indice);
+    //Verficamos si el indice está dentro del rango
+    if (indice < 0 || indice > 16) {
+        printf("Índice inválido.\n");
+        return;
+    }
+    //Bucle para recorrer cada año
+    for (int i = 0; i < num_anios-1; i++) {
+        printf("año: %d\n", informacion[i].fecha[0].anio);
+        double min = informacion[i].datos[indice].cantidad[0];
+        double max = informacion[i].datos[indice].cantidad[0];
+        int min_mes = 0;
+        int max_mes = 0;
+        // Encontrar el valor mínimo y máximo de energía y sus respectivos meses
+        for (int k = 1; k < 12; k++) {
+            if (informacion[i].datos[indice].cantidad[k] < min) {
+                min = informacion[i].datos[indice].cantidad[k];
+                min_mes = k;
+            }
+            if (informacion[i].datos[indice].cantidad[k] > max) {
+                max = informacion[i].datos[indice].cantidad[k];
+                max_mes = k;
+            }
+        }
+        // Imprimir los resultados
+        printf("%s\n", informacion[i].datos[indice].energia);
+        printf("Mínimo: %.2f (Mes: %d)\n", min, min_mes + 1);
+        printf("Máximo: %.2f (Mes: %d)\n", max, max_mes + 1);
+    }
+}
+``` 
+La función calcularMinimoMaximo se encarga de calcular y mostrar el valor mínimo y máximo de energía, junto con sus respectivos meses, para un tipo de energía específico a lo largo de los años. Comienza solicitando al usuario que ingrese el índice del tipo de energía para el cual se calculará el valor mínimo y máximo. Se verifica que el índice esté dentro del rango válido (0 a 16) y, en caso contrario, se muestra un mensaje de "Índice inválido" y se retorna de la función. A continuación, se itera a través de todos los años (excepto el último) utilizando el bucle for con la variable i. En cada iteración, se muestra el año actual mediante printf. Se declara una variable min y max para almacenar los valores mínimo y máximo de energía, respectivamente. Se inicializan ambos con el valor del primer mes del primer año (informacion[0].datos[indice].cantidad[0]). Se declaran las variables min_mes y max_mes para almacenar los meses correspondientes a los valores mínimo y máximo de energía. Ambas se inicializan con el valor 0, que representa el primer mes. A continuación, se itera a través de los meses utilizando el bucle for con la variable k, y se compara cada valor de energía con los valores mínimo y máximo actuales. Si se encuentra un valor menor que el mínimo actual, se actualizan tanto el valor mínimo como el mes correspondiente. De manera similar, si se encuentra un valor mayor que el máximo actual, se actualizan ambos. Después de encontrar el valor mínimo y máximo de energía y sus respectivos meses, se imprime el nombre del tipo de energía mediante printf. Luego, se muestra el valor mínimo con el mensaje "Mínimo: [valor] (Mes: [mes])" y el valor máximo con el mensaje "Máximo: [valor] (Mes: [mes])". Los meses se muestran sumando 1 a las variables min_mes y max_mes para ajustar el índice base 0 al formato base 1.
 
+```C
+void miscelanea(Datos *informacion, int num_anios) {
+    setlocale(LC_CTYPE, "");
+    double max_total = 0;
+    int max_anio = 0;
+    int max_mes = 0;
+    int max_fuente = 0;
+    // Encontrar el valor máximo de energía en toda la información
+    for (int i = 0; i < num_anios; i++) {
+        for (int j = 0; j < 17; j++) {
+            for (int k = 0; k < 12; k++) {
+                if (informacion[i].datos[j].cantidad[k] > max_total) {
+                    max_total = informacion[i].datos[j].cantidad[k];
+                    max_anio = i;
+                    max_mes = k;
+                    max_fuente = j;
+                }
+            }
+        }
+    }
+    // Imprimir el valor máximo y su información relacionada
+    printf("Producción máxima: %.2f (Energia: %s, Mes: %d, Año: %d)\n", max_total, informacion[max_anio].datos[max_fuente].energia, max_mes + 1, informacion[max_anio].fecha[0].anio);
+    // Calcular y mostrar las medias máxima y mínima de energía por año
+    for (int i = 0; i < num_anios-1; i++) {
+        double max_media = 0;
+        double min_media = DBL_MAX; //La constante DBL_MAX representa el valor máximo finito representable de tipo double. Utilizada para establecer un valor inicial alto para min_media
+        int max_fuente_media = 0;
+        int min_fuente_media = 0;
+        for (int j = 0; j < 17; j++) {
+            double sum = 0;
+            for (int k = 0; k < 12; k++) {
+                sum += informacion[i].datos[j].cantidad[k];
+            }
+            double media = sum / 12;
+            if (media > max_media) {
+                max_media = media;
+                max_fuente_media = j;
+            }
+            if (media < min_media) {
+                min_media = media;
+                min_fuente_media = j;
+            }
+        }
+        printf("Año: %d\n", informacion[i].fecha[0].anio);
+        printf("Maxima media: %.2f (Energia: %s)\n", max_media, informacion[i].datos[max_fuente_media].energia);
+        printf("Minima media: %.2f (Energia: %s)\n", min_media, informacion[i].datos[min_fuente_media].energia);
+    }
+}
+```
+La función miscelanea encuentra y muestra la producción máxima de energía en toda la información, junto con su información relacionada. También calcula y muestra las medias máxima y mínima de energía por año, junto con los tipos de energía asociados a estos valores. Comienza estableciendo el localismo con setlocale(LC_CTYPE, "") para permitir la impresión adecuada de caracteres especiales en español. A continuación, se declara una serie de variables para almacenar información relacionada con los valores máximos encontrados. max_total se inicializa en 0 y se utilizará para almacenar el valor máximo de energía encontrado en toda la información. Las variables max_anio, max_mes y max_fuente se utilizarán para almacenar los índices del año, mes y fuente de energía respectivamente, correspondientes al valor máximo encontrado. Luego, se realiza un bucle anidado para recorrer todos los años, fuentes de energía y meses. Se compara cada valor de energía con max_total y, si es mayor, se actualizan las variables relacionadas con el valor máximo. Una vez que se encuentra el valor máximo de energía en toda la información, se imprime utilizando printf, mostrando también la información relacionada, como el tipo de energía, el mes y el año correspondientes. A continuación, se realiza otro bucle para calcular y mostrar las medias máxima y mínima de energía por año. Para cada año, se inicializan variables como max_media, min_media, max_fuente_media y min_fuente_media que se utilizarán para almacenar los valores correspondientes a las medias máxima y mínima, y las fuentes de energía asociadas. Se realiza un bucle anidado similar al anterior para calcular la suma de los valores de energía de cada fuente de energía en el año actual y, luego, se calcula la media dividiendo la suma por 12 (el número de meses). Si la media es mayor que max_media, se actualizan las variables relacionadas con la media máxima. De manera similar, si la media es menor que min_media, se actualizan las variables relacionadas con la media mínima. Finalmente, se imprime el año correspondiente utilizando printf. Luego, se muestra la máxima media con el mensaje "Máxima media: [valor] (Energia: [tipo de energía])" y la mínima media con el mensaje "Mínima media: [valor] (Energia: [tipo de energía])".
+
+```C
+void archivoBacano(Datos *informacion, int num_anios) {
+    int indice;
+    setlocale(LC_CTYPE, "");
+    // Solicitar al usuario el índice de la energía
+    printf("Ingrese el índice de la energía (0-16): ");
+    scanf("%d", &indice);
+    // Verificar si el índice es válido
+    if (indice < 0 || indice > 16) {
+        printf("Índice inválido.\n");
+        return;
+    }
+    char opcion;
+    // Preguntar al usuario si desea calcular la media de esta energía
+    printf("¿Desea calcular la media de esta energía? %s (s/n): ", informacion[indice].datos[indice]);
+    scanf(" %c", &opcion);
+    bool calcularMedia = false;
+    // Preguntar al usuario si desea calcular el mínimo y máximo de esta energía
+    if (opcion == 's' || opcion == 'S') {
+        calcularMedia = true;
+    }
+    printf("¿Desea calcular el mínimo y máximo de esta energía? (s/n): ");
+    // Preguntar al usuario si desea borrar los datos antiguos del archivo
+    scanf(" %c", &opcion);
+    bool calcularMinimoMaximo = false;
+    if (opcion == 's' || opcion == 'S') {
+        calcularMinimoMaximo = true;
+    }
+    if (calcularMedia || calcularMinimoMaximo) {
+        printf("¿Desea borrar los datos antiguos del archivo? (s/n): ");
+        scanf(" %c", &opcion);
+        FILE *fp;
+        // Abrir el archivo en modo de escritura o anexado según la respuesta del usuario
+        if (opcion == 's' || opcion == 'S') {
+            fp = fopen("EsMiEnergia.txt", "w");
+        } else {
+            fp = fopen("EsMiEnergia.txt", "a");
+        }
+        // Verificar si se pudo abrir el archivo correctamente
+        if (fp == NULL) {
+            printf("No se pudo abrir el archivo\n");
+            return;
+        }
+        // Calcular la media, mínimo y máximo de la energía para cada año
+        for (int i = 0; i < num_anios-1; i++) {
+            fprintf(fp,"Año: %d\n", informacion[i].fecha[0].anio);
+            double min = informacion[i].datos[indice].cantidad[0];
+            double max = informacion[i].datos[indice].cantidad[0];
+            int min_mes = 0;
+            int max_mes = 0;
+            double sum = 0;
+            // Calcular la suma, mínimo y máximo de la energía para cada mes
+            for (int k = 0; k < 12; k++) {
+                sum += informacion[i].datos[indice].cantidad[k];
+                if (informacion[i].datos[indice].cantidad[k] < min) {
+                    min = informacion[i].datos[indice].cantidad[k];
+                    min_mes = k;
+                }
+                if (informacion[i].datos[indice].cantidad[k] > max) {
+                    max = informacion[i].datos[indice].cantidad[k];
+                    max_mes = k;
+                }
+            }
+            fprintf(fp,"%s\n", informacion[i].datos[indice].energia);
+            if (calcularMedia) {
+                double media = sum / 12;
+                fprintf(fp,"Media: %.5f\n", media);
+            }
+            if (calcularMinimoMaximo) {
+                fprintf(fp,"Mínimo: %.2f (Mes: %d)\n", min, min_mes + 1);
+                fprintf(fp,"Máximo: %.2f (Mes: %d)\n", max, max_mes + 1);
+            }
+        }
+        //Se cierra el archivo una vez terminado todos los procesos.
+        fclose(fp);
+    }
+}
+```
 
 
 
