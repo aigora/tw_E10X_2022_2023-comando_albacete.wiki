@@ -1,3 +1,7 @@
+# Wiki de Electric.Camps:
+![Error](tw_E10X_2022_2023-comando_albacete/logobacano.png)
+
+Bienvenidos a la wiki del proyecto Electric.Camps.
 
 Electric.Camps es un proyecto de generación y análisis de datos energéticos desarrollado por Álvaro Campos Coria y Daniel Cerviño Soto,estudiantes del E-105. Este proyecto tiene como objetivo principal recopilar y analizar información detallada sobre la producción de energía eléctrica en diversas fuentes y períodos de tiempo.
 
