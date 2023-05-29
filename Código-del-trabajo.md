@@ -6,12 +6,15 @@
 * alejandria.h: Un archivo de encabezado personalizado que contiene las declaraciones de funciones y estructuras utilizadas en el programa. 
 * locale.h: Proporciona funciones para manejar configuraciones regionales, en este caso se utiliza para establecer la configuración regional actual a través de setlocale y permitir el uso de caracteres especiales. En el caso del programa para adaptarse a las exigencias de un trabajo en idioma en español.
 ## Funcionamiento, lectura del archivo y carga de datos.
-###  Declaración de variables y apertura del archvio.
-*Se declara la función principal main().
-* Se establece la configuración regional utilizando setlocale(LC_CTYPE, "").
-* Se declaran e inicializan diversas variables que se utilizarán en el programa, como contadores, punteros y arreglos.
-* Se abre el archivo "generacion.txt" en modo lectura ("r") utilizando la función fopen(). Si el archivo no se puede abrir, se muestra un mensaje de error y se finaliza el programa. En caso contrario, se muestra un mensaje de éxito en la apertura y se espera a que el usuario presione una tecla antes de continuar.
+###  Declaración de variables y apertura del archivo.
+
+1. Se declara la función principal main().
+2. Se establece la configuración regional utilizando setlocale(LC_CTYPE, "").
+3. Se declaran e inicializan diversas variables que se utilizarán en el programa, como contadores, punteros y arreglos.
+4. Se abre el archivo "generacion.txt" en modo lectura ("r") utilizando la función fopen(). Si el archivo no se puede abrir, se muestra un mensaje de error y se finaliza el programa. En caso contrario, se muestra un mensaje de éxito en la apertura y se espera a que el usuario presione una tecla antes de continuar.
+
 ### Compilación de datos.
+
 * Se utiliza un bucle for para leer las primeras 23 líneas del archivo. Se utiliza la función fgets() para leer cada línea y se almacena temporalmente en un puntero llamado fila.Se incrementa el tamaño del arreglo filas y se asigna memoria para almacenar la línea leída. Si ocurre algún error en la asignación de memoria, se muestra un mensaje de error y se finaliza el programa. A continuación, se copia el contenido de fila al arreglo filas[i] y se reinicia fila para la siguiente lectura.
 * Se cuenta la cantidad de comas en la cuarta línea del archivo para determinar la cantidad de datos a procesar. Se utiliza un bucle for y la función strlen() para recorrer cada carácter de la línea y contar las comas encontradas. El resultado se almacena en la variable num_datos.
 * Se llama a la función compilar_fechas() para procesar la fecha en la quinta línea del archivo. Se pasa como argumento la quinta línea y un arreglo de estructuras llamado valor_energia. Esta función procesa la cadena de la fecha y almacena los datos en la estructura valor_energia.
