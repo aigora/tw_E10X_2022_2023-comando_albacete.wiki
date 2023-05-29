@@ -152,19 +152,21 @@ typedef struct
 }Datos;
 ```
 Este bloque define una estructura llamada Datos que contiene dos matrices: fecha, que es una matriz de estructuras fechas de tamaño 12, y datos, que es una matriz de estructuras Energias de tamaño 18. La estructura Datos parece combinar información de fechas y energías, con 12 elementos para fechas y 18 elementos para datos de energías.
-##Cabecero de funciones:
+
+## Cabeceros de funciones:
+
 ```C
 void compilar_fechas(char fila[], Datos informacion[]);
 ```
-compilar_fechas: Toma una cadena (fila) y un arreglo de estructuras Datos (informacion) como argumentos y realiza alguna operación relacionada con las fechas.
+compilar_fechas: Toma una cadena (fila) y un arreglo de estructuras Datos (informacion) como argumentos y realiza la compilación de las fechas del archivo generacion.txt.
 ```C
 void compilar(char fila[], Datos informacion[], int num_anios, int num_fuentes, int meses[]);
 ```
-compilar: Toma una cadena (fila), un arreglo de estructuras Datos (informacion), dos números enteros (num_anios y num_fuentes), y un arreglo de enteros (meses) como argumentos. Realiza alguna operación de compilación de datos.
+compilar: Toma una cadena (fila), un arreglo de estructuras Datos (informacion), dos números enteros (num_anios y num_fuentes), y un arreglo de enteros (meses) como argumentos. Realiza la compilación de datos de datos del archivo generacion.txt.
 ```C
 void titulos(char fila[], Datos informacion[], int num_anio, int num_fuente);
 ```
-titulos: Toma una cadena (fila), un arreglo de estructuras Datos (informacion), y dos números enteros (num_anio y num_fuente) como argumentos. Parece estar relacionada con la impresión de títulos.
+titulos: Toma una cadena (fila), un arreglo de estructuras Datos (informacion), y dos números enteros (num_anio y num_fuente) como argumentos. Genera los titulos de los distintos datos de energía.
 ```C
 void print_energy_type(Datos informacion[], int num_anios);
 ```
@@ -172,33 +174,33 @@ print_energy_type: Toma un arreglo de estructuras Datos (informacion) y un núme
 ```C
 void imprimirTodo(Datos *valor_energia, int num_anio, int *num_mes_por_anio);
 ```
-imprimirTodo: Toma un puntero a una estructura Datos (valor_energia), un número entero (num_anio), y un puntero a un entero (num_mes_por_anio) como argumentos. Parece estar relacionada con la impresión de todos los datos.
+imprimirTodo: Toma un puntero a una estructura Datos (valor_energia), un número entero (num_anio), y un puntero a un entero (num_mes_por_anio) como argumentos.Se encarga de la impresión de todos los datos del archivo.
 ```C
 void mostrarMenu(Datos *valor_energia, int num_anio, int *num_mes_por_anio, Datos informacion[], int num_anios);
 ```
-mostrarMenu: Toma un puntero a una estructura Datos (valor_energia), un número entero (num_anio), un puntero a un entero (num_mes_por_anio), un arreglo de estructuras Datos (informacion), y un número entero (num_anios) como argumentos. Parece estar relacionada con la impresión de un menú y mostrar información relacionada.
+mostrarMenu: Toma un puntero a una estructura Datos (valor_energia), un número entero (num_anio), un puntero a un entero (num_mes_por_anio), un arreglo de estructuras Datos (informacion), y un número entero (num_anios) como argumentos. Parece estar relacionada con la impresión de un menú y la manipulación del resto de funciones del trabajo.
 ```C
 void imprimirIndices(Datos informacion);
 ```
-imprimirIndices: Toma una estructura Datos (informacion) como argumento. Está relacionada con la impresión de índices.
+imprimirIndices: Toma una estructura Datos (informacion) como argumento. Está relacionada con la impresión de índices de energía.
 ```C
 void calcularMedia(Datos *informacion, int num_anios);
 ```
-calcularMedia: Toma un puntero a una estructura Datos (informacion) y un número entero (num_anios) como argumentos. Realiza algún cálculo relacionado con la media.
+calcularMedia: Toma un puntero a una estructura Datos (informacion) y un número entero (num_anios) como argumentos. Realiza el cálculo de las medias del programa.
 ```C
 void calcularMinimoMaximo(Datos *informacion, int num_anios);
 ```
-calcularMinimoMaximo: Toma un puntero a una estructura Datos (informacion) y un número entero (num_anios) como argumentos. Realiza algún cálculo relacionado con el mínimo y el máximo.
+calcularMinimoMaximo: Toma un puntero a una estructura Datos (informacion) y un número entero (num_anios) como argumentos. Realiza el cálculo  del mínimo y el máximo en el programa.
 ```C
 void miscelanea(Datos *informacion, int num_anios);
 ```
-miscelanea: Toma un puntero a una estructura Datos (informacion) y un número entero (num_anios) como argumentos. Realiza alguna operación miscelánea.
+miscelanea: Toma un puntero a una estructura Datos (informacion) y un número entero (num_anios) como argumentos. Sirve para dar contexto al trabajo.
 ```C
 void darlachapa();
 ```
-darlachapa: No toma argumentos y no tiene un tipo de retorno especificado. Puede realizar alguna acción no especificada.
+darlachapa: No toma argumentos y no tiene un tipo de retorno especificado. Sirve como complemento de la funcion miscelanea para dar información al usuario si este lo desea.
 ```C
 void archivoBacano(Datos informacion[], int num_anios);
 ```
-archivoBacano: Toma un arreglo de estructuras Datos (informacion) y un número entero (num_anios) como argumentos. Parece estar relacionada con la manipulación de archivos.
+archivoBacano: Toma un arreglo de estructuras Datos (informacion) y un número entero (num_anios) como argumentos. Creación de un archivo personalizado con los datos que selecciones el usuario.
 
