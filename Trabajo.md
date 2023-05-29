@@ -235,4 +235,43 @@ void compilar_fechas(char fila[], Datos informacion[]){
 }
 ```
 La función compilar_fechas toma una cadena fila y una matriz de estructuras Datos como parámetros. Divide la cadena en tokens utilizando los caracteres de separación "," y "/". Luego, copia el primer token a la cadena titulo. A medida que avanza por los tokens restantes, convierte los tokens a enteros utilizando la función atoi y los asigna a la estructura Datos en los campos correspondientes (mes y anio). También maneja el incremento de los índices j y k para seguir el formato de almacenamiento de fechas y datos.
+```C
+void compilar(char fila[], Datos informacion[], int num_anios, int num_fuentes, int meses[]){
+    int i = 0, j = 0, k = 0;
+    char separador[] = {'"',','}, *cad_aux;
+    // Separar la cadena en tokens usando el separador ","
+    cad_aux = strtok(fila, separador);
+    // Comprobar si el primer token es diferente de NULL
+    if (cad_aux != NULL){
+    // Recorrer todos los tokens restantes
+        while (cad_aux != NULL){
+            // Obtener el siguiente token
+            cad_aux = strtok(NULL, separador);
+            // Comprobar si el token actual no es NULL
+            if (cad_aux != NULL){
+            // Convertir el token en un valor flotante y guardarlo en la estructura informacion
+                informacion[k].datos[num_fuentes].cantidad[i] = atof(cad_aux);
+                i++;
+                if (i == meses[k]){
+                // Comprobar si se han procesado todos los meses del año actual
+                    k++;
+                    i = 0; //Pasar al año siguiente y reiniciar contador de mes
+                }
+            }
+        }
+    }
+}
+```
+La función compilar se encarga de procesar una cadena de texto y guardar los valores numéricos en la estructura informacion.
+El código utiliza la función strtok para separar la cadena de entrada en tokens utilizando el separador ",".
+
+El puntero cad_aux se utiliza para almacenar cada token extraído de la cadena.
+
+El primer token se obtiene utilizando strtok(fila, separador). Si este primer token no es NULL, se procede a recorrer los tokens restantes en un bucle while.
+
+Dentro del bucle, se obtiene el siguiente token utilizando strtok(NULL, separador). Si el token actual no es NULL, se convierte de cadena a flotante utilizando atof(cad_aux). El valor resultante se almacena en la estructura informacion en la posición correspondiente (informacion[k].datos[num_fuentes].cantidad[i]).
+
+Luego, se incrementa el contador i para seguir procesando los meses dentro del mismo año. Si i alcanza el número de meses en el año actual (meses[k]), se reinicia i a 0 y se pasa al siguiente año (k).
+
+Esta función es útil para extraer y almacenar los datos numéricos de la cadena de texto en la estructura de datos para su posterior procesamiento.
 
